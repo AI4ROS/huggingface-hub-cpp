@@ -4,7 +4,7 @@ This library is a C++ port of the [Hugging Face Hub](https://github.com/huggingf
 
 With this library, C++ developers can integrate Hugging Face model downloads directly into their applications, ensuring efficient and reliable access to AI resources without requiring Python dependencies.
 
-[![GitHub License](https://img.shields.io/github/license/agonzc34/huggingface-hub-cpp)](https://opensource.org/license/mit) [![GitHub release](https://img.shields.io/github/release/agonzc34/huggingface-hub-cpp.svg)](https://github.com/agonzc34/huggingface-hub-cpp/releases) [![Code Size](https://img.shields.io/github/languages/code-size/agonzc34/huggingface-hub-cpp.svg?branch=main)](https://github.com/agonzc34/huggingface-hub-cpp?branch=main) [![Last Commit](https://img.shields.io/github/last-commit/agonzc34/huggingface-hub-cpp.svg)](https://github.com/agonzc34/huggingface-hub-cpp/commits/main) [![GitHub issues](https://img.shields.io/github/issues/agonzc34/huggingface-hub-cpp)](https://github.com/agonzc34/huggingface-hub-cpp/issues) [![GitHub pull requests](https://img.shields.io/github/issues-pr/agonzc34/huggingface-hub-cpp)](https://github.com/agonzc34/huggingface-hub-cpp/pulls) [![Contributors](https://img.shields.io/github/contributors/agonzc34/huggingface-hub-cpp.svg)](https://github.com/agonzc34/huggingface-hub-cpp/graphs/contributors) [![Build](https://github.com/agonzc34/huggingface-hub-cpp/actions/workflows/cmake-build-status.yml/badge.svg)](https://github.com/agonzc34/huggingface-hub-cpp/actions/workflows/cmake-build-status.yml?branch=main) [![Doxygen Deployment](https://github.com/agonzc34/huggingface-hub-cpp/actions/workflows/doxygen-deployment.yml/badge.svg)](https://agonzc34.github.io/huggingface-hub-cpp/)
+[![GitHub License](https://img.shields.io/github/license/AI4ROS/huggingface-hub-cpp)](https://opensource.org/license/mit) [![GitHub release](https://img.shields.io/github/release/AI4ROS/huggingface-hub-cpp.svg)](https://github.com/AI4ROS/huggingface-hub-cpp/releases) [![Code Size](https://img.shields.io/github/languages/code-size/AI4ROS/huggingface-hub-cpp.svg?branch=main)](https://github.com/AI4ROS/huggingface-hub-cpp?branch=main) [![Last Commit](https://img.shields.io/github/last-commit/AI4ROS/huggingface-hub-cpp.svg)](https://github.com/AI4ROS/huggingface-hub-cpp/commits/main) [![GitHub issues](https://img.shields.io/github/issues/AI4ROS/huggingface-hub-cpp)](https://github.com/AI4ROS/huggingface-hub-cpp/issues) [![GitHub pull requests](https://img.shields.io/github/issues-pr/AI4ROS/huggingface-hub-cpp)](https://github.com/AI4ROS/huggingface-hub-cpp/pulls) [![Contributors](https://img.shields.io/github/contributors/AI4ROS/huggingface-hub-cpp.svg)](https://github.com/AI4ROS/huggingface-hub-cpp/graphs/contributors) [![Build](https://github.com/AI4ROS/huggingface-hub-cpp/actions/workflows/cmake-build-status.yml/badge.svg)](https://github.com/AI4ROS/huggingface-hub-cpp/actions/workflows/cmake-build-status.yml?branch=main) [![Doxygen Deployment](https://github.com/AI4ROS/huggingface-hub-cpp/actions/workflows/doxygen-deployment.yml/badge.svg)](https://ai4ros.github.io/huggingface-hub-cpp/)
 
 ## Table of Contents
 
@@ -38,12 +38,23 @@ sudo apt-get install libcurl4-openssl-dev libssl-dev
 To build the project, follow these steps:
 
 ```shell
-git clone https://github.com/agonzc34/huggingface-hub-cpp
+git clone https://github.com/AI4ROS/huggingface-hub-cpp
 mkdir build
 cd build
 cmake ..
 make
 ```
+
+#### Build with colcon (ROS 2)
+
+The package is also an `ament_cmake` package, so it can be built with `colcon`:
+
+```shell
+source /opt/ros/<distro>/setup.bash
+colcon build --packages-select huggingface_hub_cpp
+```
+
+After that, `ros2 run huggingface_hub_cpp hfhub_demo` runs the demo app.
 
 ## Usage
 

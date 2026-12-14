@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>huggingface_hub_cpp</name>
+  <version>1.0.0</version>
+  <description>C++ port of the Hugging Face Hub providing hf_hub_download for C++.</description>
+  <maintainer email="55236157+agonzc34@users.noreply.github.com">Alejandro González</maintainer>
+  <license>MIT</license>
+
+  <url type="repository">https://github.com/AI4ROS/huggingface-hub-cpp</url>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>libcurl-dev</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
