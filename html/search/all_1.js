@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['build_0',['Build',['../index.html#autotoc_md4',1,'']]]
+  ['app_0',['Running the demo app',['../index.html#autotoc_md8',1,'']]]
 ];

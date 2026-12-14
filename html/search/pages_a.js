@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['table_20of_20contents_0',['Table of Contents',['../index.html#autotoc_md1',1,'']]],
-  ['the_20demo_20app_1',['Running the demo app',['../index.html#autotoc_md7',1,'']]],
-  ['the_20library_2',['Integrating the library',['../index.html#autotoc_md6',1,'']]]
+  ['ros_202_0',['Build with colcon (ROS 2)',['../index.html#autotoc_md5',1,'']]],
+  ['running_20the_20demo_20app_1',['Running the demo app',['../index.html#autotoc_md8',1,'']]]
 ];

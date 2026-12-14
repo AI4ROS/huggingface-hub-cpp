@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['path_0',['path',['../structhuggingface__hub_1_1DownloadResult.html#aabc672c9999b34626802cedc1dcc96d1',1,'huggingface_hub::DownloadResult']]],
-  ['prerequisites_1',['Prerequisites',['../index.html#autotoc_md3',1,'']]]
+  ['of_20contents_0',['Table of Contents',['../index.html#autotoc_md1',1,'']]],
+  ['oid_1',['oid',['../structhuggingface__hub_1_1FileMetadata.html#af370a5aa1b1126e5d6b92a7ebbe2ac38',1,'huggingface_hub::FileMetadata']]]
 ];

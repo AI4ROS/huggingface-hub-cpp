@@ -8,7 +8,22 @@ This library is a C++ port of the \href{https://github.com/huggingface/huggingfa
 
 With this library, C++ developers can integrate Hugging Face model downloads directly into their applications, ensuring efficient and reliable access to AI resources without requiring Python dependencies.
 
-\href{https://opensource.org/license/mit}{\texttt{}} \href{https://github.com/agonzc34/huggingface-hub-cpp/releases}{\texttt{}} \href{https://github.com/agonzc34/huggingface-hub-cpp?branch=main}{\texttt{}} \href{https://github.com/agonzc34/huggingface-hub-cpp/commits/main}{\texttt{}} \href{https://github.com/agonzc34/huggingface-hub-cpp/issues}{\texttt{}} \href{https://github.com/agonzc34/huggingface-hub-cpp/pulls}{\texttt{}} \href{https://github.com/agonzc34/huggingface-hub-cpp/graphs/contributors}{\texttt{}} \href{https://github.com/agonzc34/huggingface-hub-cpp/actions/workflows/cmake-build-status.yml?branch=main}{\texttt{}} \href{https://agonzc34.github.io/huggingface-hub-cpp/}{\texttt{}}\hypertarget{index_autotoc_md1}{}\doxysection{\texorpdfstring{Table of Contents}{Table of Contents}}\label{index_autotoc_md1}
+
+
+\href{https://opensource.org/license/mit}{\texttt{}} \href{https://github.com/AI4ROS/huggingface-hub-cpp/releases}{\texttt{}} \href{https://github.com/AI4ROS/huggingface-hub-cpp?branch=main}{\texttt{}} \href{https://github.com/AI4ROS/huggingface-hub-cpp/commits/main}{\texttt{}} \href{https://github.com/AI4ROS/huggingface-hub-cpp/issues}{\texttt{}} \href{https://github.com/AI4ROS/huggingface-hub-cpp/pulls}{\texttt{}} \href{https://github.com/AI4ROS/huggingface-hub-cpp/graphs/contributors}{\texttt{}} \href{https://github.com/AI4ROS/huggingface-hub-cpp/actions/workflows/cpp-formatter.yml?branch=main}{\texttt{}} \href{https://ai4ros.github.io/huggingface-hub-cpp/}{\texttt{}}
+
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Ubuntu  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Branch  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Build status  \\
+\SetCell{c}{\bfseries{18.\+04}}  &\SetCell{c}\href{https://github.com/AI4ROS/huggingface-hub-cpp/tree/main}{\texttt{{\ttfamily main}}}  &\SetCell{c}\href{https://github.com/AI4ROS/huggingface-hub-cpp/actions/workflows/ubuntu-18.04-build-test.yml?branch=main}{\texttt{}}  \\
+\SetCell{c}{\bfseries{20.\+04}}  &\SetCell{c}\href{https://github.com/AI4ROS/huggingface-hub-cpp/tree/main}{\texttt{{\ttfamily main}}}  &\SetCell{c}\href{https://github.com/AI4ROS/huggingface-hub-cpp/actions/workflows/ubuntu-20.04-build-test.yml?branch=main}{\texttt{}}  \\
+\SetCell{c}{\bfseries{22.\+04}}  &\SetCell{c}\href{https://github.com/AI4ROS/huggingface-hub-cpp/tree/main}{\texttt{{\ttfamily main}}}  &\SetCell{c}\href{https://github.com/AI4ROS/huggingface-hub-cpp/actions/workflows/ubuntu-22.04-build-test.yml?branch=main}{\texttt{}}  \\
+\SetCell{c}{\bfseries{24.\+04}}  &\SetCell{c}\href{https://github.com/AI4ROS/huggingface-hub-cpp/tree/main}{\texttt{{\ttfamily main}}}  &\SetCell{c}\href{https://github.com/AI4ROS/huggingface-hub-cpp/actions/workflows/ubuntu-24.04-build-test.yml?branch=main}{\texttt{}}  \\
+\SetCell{c}{\bfseries{26.\+04}}  &\SetCell{c}\href{https://github.com/AI4ROS/huggingface-hub-cpp/tree/main}{\texttt{{\ttfamily main}}}  &\SetCell{c}\href{https://github.com/AI4ROS/huggingface-hub-cpp/actions/workflows/ubuntu-26.04-build-test.yml?branch=main}{\texttt{}}  \\
+\end{DoxyTable}
+
+
+\hypertarget{index_autotoc_md1}{}\doxysection{\texorpdfstring{Table of Contents}{Table of Contents}}\label{index_autotoc_md1}
 
 \begin{DoxyItemize}
 \item huggingface-\/hub-\/cpp
@@ -48,15 +63,26 @@ To build the project, follow these steps:
 
 
 \begin{DoxyCode}{0}
-\DoxyCodeLine{git\ clone\ https://github.com/agonzc34/huggingface-\/hub-\/cpp}
+\DoxyCodeLine{git\ clone\ https://github.com/AI4ROS/huggingface-\/hub-\/cpp}
 \DoxyCodeLine{mkdir\ build}
 \DoxyCodeLine{cd\ build}
 \DoxyCodeLine{cmake\ ..}
 \DoxyCodeLine{make}
 
 \end{DoxyCode}
-\hypertarget{index_autotoc_md5}{}\doxysection{\texorpdfstring{Usage}{Usage}}\label{index_autotoc_md5}
-\hypertarget{index_autotoc_md6}{}\doxysubsection{\texorpdfstring{Integrating the library}{Integrating the library}}\label{index_autotoc_md6}
+\hypertarget{index_autotoc_md5}{}\doxysubsubsection{\texorpdfstring{Build with colcon (ROS 2)}{Build with colcon (ROS 2)}}\label{index_autotoc_md5}
+The package is also an {\ttfamily ament\+\_\+cmake} package, so it can be built with {\ttfamily colcon}:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{source\ /opt/ros/<distro>/setup.bash}
+\DoxyCodeLine{colcon\ build\ -\/-\/packages-\/select\ huggingface\_hub\_cpp}
+
+\end{DoxyCode}
+
+
+After that, {\ttfamily ros2 run huggingface\+\_\+hub\+\_\+cpp hfhub\+\_\+demo} runs the demo app.\hypertarget{index_autotoc_md6}{}\doxysection{\texorpdfstring{Usage}{Usage}}\label{index_autotoc_md6}
+\hypertarget{index_autotoc_md7}{}\doxysubsection{\texorpdfstring{Integrating the library}{Integrating the library}}\label{index_autotoc_md7}
 To use this library in your C++ project, include the necessary headers and call {\ttfamily hf\+\_\+hub\+\_\+download}.
 
 
@@ -75,7 +101,7 @@ To use this library in your C++ project, include the necessary headers and call 
 \DoxyCodeLine{\}}
 
 \end{DoxyCode}
-\hypertarget{index_autotoc_md7}{}\doxysubsection{\texorpdfstring{Running the demo app}{Running the demo app}}\label{index_autotoc_md7}
+\hypertarget{index_autotoc_md8}{}\doxysubsection{\texorpdfstring{Running the demo app}{Running the demo app}}\label{index_autotoc_md8}
 A demo application is included to showcase the library in action. To build and run the demo:
 
 
@@ -85,5 +111,5 @@ A demo application is included to showcase the library in action. To build and r
 \end{DoxyCode}
 
 
-This will execute a sample download for the qwen2.\+5-\/0.\+5b-\/instruct-\/q2\+\_\+k.\+gguf model\hypertarget{index_autotoc_md8}{}\doxysection{\texorpdfstring{License}{License}}\label{index_autotoc_md8}
+This will execute a sample download for the qwen2.\+5-\/0.\+5b-\/instruct-\/q2\+\_\+k.\+gguf model\hypertarget{index_autotoc_md9}{}\doxysection{\texorpdfstring{License}{License}}\label{index_autotoc_md9}
 This project is licensed under the MIT License. See the \href{./LICENSE}{\texttt{LICENSE}} file for more details. 

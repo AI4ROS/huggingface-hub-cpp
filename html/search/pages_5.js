@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['installation_0',['Installation',['../index.html#autotoc_md2',1,'']]],
-  ['integrating_20the_20library_1',['Integrating the library',['../index.html#autotoc_md6',1,'']]]
+  ['hub_20cpp_0',['huggingface-hub-cpp',['../index.html',1,'']]],
+  ['huggingface_20hub_20cpp_1',['huggingface-hub-cpp',['../index.html',1,'']]]
 ];

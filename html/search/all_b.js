@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['running_20the_20demo_20app_0',['Running the demo app',['../index.html#autotoc_md7',1,'']]]
+  ['path_0',['path',['../structhuggingface__hub_1_1DownloadResult.html#aabc672c9999b34626802cedc1dcc96d1',1,'huggingface_hub::DownloadResult']]],
+  ['prerequisites_1',['Prerequisites',['../index.html#autotoc_md3',1,'']]]
 ];
