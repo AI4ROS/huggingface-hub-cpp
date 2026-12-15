@@ -2,8 +2,8 @@
 Changelog for package huggingface_hub_cpp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.1.6 (2026-12-15)
+------------------
 * Add ament/colcon support (`#9 <https://github.com/AI4ROS/huggingface-hub-cpp/issues/9>`_)
 * Add package.xml for ROS 2 with `ament_cmake` and `libcurl-dev`
 * Export targets via `ament_cmake` and install headers/demo following ROS 2 conventions
