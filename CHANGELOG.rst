@@ -2,6 +2,23 @@
 Changelog for package huggingface_hub_cpp
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+1.1.7 (2026-12-28)
+------------------
+* ci(github): add workflow for automated release creation
+  Add a GitHub Actions workflow that triggers on pushes to the main
+  branch when the commit message follows the 'new version X.Y.Z' pattern.
+  The workflow extracts the version number, identifies the previous tag,
+  generates a changelog from commit history, and creates a GitHub release.
+* chore(deps): update curl dependency name in package.xml
+  Change the dependency from `libcurl-dev` to `curl` to ensure correct
+  package resolution within the build system.
+* build: enable position independent code for static library
+  Set the `POSITION_INDEPENDENT_CODE` property to `ON` for the project
+  target to allow downstream shared libraries to link against this
+  static archive without relocation errors.
+* package: Added maintainer email
+* Contributors: Alejandro González, Miguel Ángel González Santamarta
+
 1.1.6 (2026-12-15)
 ------------------
 * Add ament/colcon support (`#9 <https://github.com/AI4ROS/huggingface-hub-cpp/issues/9>`_)
