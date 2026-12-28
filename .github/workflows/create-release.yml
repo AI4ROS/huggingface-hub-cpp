@@ -3,10 +3,19 @@ name: Create Release
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release (e.g. 1.1.7)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
 
 jobs:
   create_release:
-    if: startsWith(github.event.head_commit.message, 'new version')
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'new version')
 
     runs-on: ubuntu-latest
 
@@ -16,35 +25,39 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Extract version from commit message
+      - name: Extract version from commit message or input
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          if [[ "${{ github.event.head_commit.message }}" =~ new\ version\ ([0-9]+\.[0-9]+\.[0-9]+) ]]; then
-            echo "version=${BASH_REMATCH[1]}" >> $GITHUB_ENV
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            version="$INPUT_VERSION"
+          elif [[ "${{ github.event.head_commit.message }}" =~ new\ version\ ([0-9]+\.[0-9]+\.[0-9]+) ]]; then
+            version="${BASH_REMATCH[1]}"
           else
             echo "Commit message does not match 'new version *.*.*' format."
             exit 1
           fi
+          echo "version=$version" >> "$GITHUB_ENV"
 
       - name: Get previous tag
         run: |
           previous_tag=$(git describe --tags --abbrev=0 HEAD^)
-          echo "previous_tag=$previous_tag" >> $GITHUB_ENV
+          echo "previous_tag=$previous_tag" >> "$GITHUB_ENV"
 
       - name: Generate release notes with commit messages
         run: |
           commits=$(git log "${{ env.previous_tag }}..HEAD" --oneline)
-          echo "release_body<<EOF" >> $GITHUB_ENV
-          echo "### Changelog from version ${{ env.previous_tag }} to ${{ env.version }}:" >> $GITHUB_ENV
-          echo "$commits" >> $GITHUB_ENV
-          echo "EOF" >> $GITHUB_ENV
+          echo "release_body<<EOF" >> "$GITHUB_ENV"
+          echo "### Changelog from version ${{ env.previous_tag }} to ${{ env.version }}:" >> "$GITHUB_ENV"
+          echo "$commits" >> "$GITHUB_ENV"
+          echo "EOF" >> "$GITHUB_ENV"
 
       - name: Create GitHub release
-        uses: actions/create-release@latest
-        env:
-          GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        uses: softprops/action-gh-release@v2
         with:
-          tag_name: "${{ env.version }}"
-          release_name: "${{ env.version }}"
-          body: "${{ env.release_body }}"
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: ${{ env.version }}
+          name: ${{ env.version }}
+          body: ${{ env.release_body }}
           draft: false
           prerelease: false
