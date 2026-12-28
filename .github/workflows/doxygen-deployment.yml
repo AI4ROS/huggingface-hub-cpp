@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: doxygen-gh-pages
+  cancel-in-progress: false
+
 jobs:
   doxygen_generation:
     runs-on: ubuntu-latest
