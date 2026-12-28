@@ -23,6 +23,8 @@ endif()
 
 # Define the static library and link it to CURL
 add_library(${PROJECT_NAME} STATIC src/huggingface_hub.cpp)
+# Allow downstream shared to link this static archive.
+set_target_properties(${PROJECT_NAME} PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 # Ensure CURL is available for consumers
 target_include_directories(${PROJECT_NAME} PUBLIC
